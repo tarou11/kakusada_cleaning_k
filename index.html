@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>求人情報｜カクサダクリーニング（苫小牧市）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a2e;
+    --ink-soft: #5b6a6f;
+    --paper: #f5f8f8;
+    --line: #d5e0e2;
+    --accent: #7fa3ab;
+    --font-serif: "Noto Serif JP", "Yu Mincho", "游明朝", serif;
+    --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: url("images/01.jpg") center / cover no-repeat;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 6vw;
+    overflow: hidden;
+  }
+  .fv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(245,248,248,0.82) 0%, rgba(245,248,248,0.35) 55%, rgba(245,248,248,0.1) 100%);
+  }
+  .fv > * { position: relative; z-index: 1; }
+  .fv-brand {
+    position: absolute;
+    left: 3vw;
+    top: 12vh;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    z-index: 2;
+  }
+  .fv-brand span + span { margin-top: 0.8em; }
+  .fv-copy {
+    grid-column: 1;
+    align-self: center;
+    justify-self: start;
+    padding-left: 4vw;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.8vw, 4.2rem);
+    line-height: 2.1;
+    letter-spacing: 0.22em;
+    height: 70vh;
+  }
+  .fv-line { display: block; white-space: nowrap; word-break: keep-all; }
+  .fv-side {
+    grid-column: 2;
+    align-self: start;
+    justify-self: end;
+    margin-top: 16vh;
+    width: min(480px, 90%);
+  }
+  .fv-intro {
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 2.2;
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+  }
+  .fv-intro .fv-line { white-space: nowrap; }
+  .fv-side .btn { display: block; width: max-content; margin-left: auto; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.6rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    transition: background-color .5s ease, color .5s ease, letter-spacing .5s ease;
+  }
+  .btn:hover { background: transparent; color: var(--ink); letter-spacing: 0.18em; }
+  .btn-light { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-light:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 14vh 6vw; }
+  .sec-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .sec-inner.reverse .sec-img { order: 2; }
+  .sec-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .label {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+  }
+  .sec-text {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 2.2;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .sec-text + .sec-text { margin-top: 1rem; }
+  .list { list-style: none; margin-top: 2rem; border-top: 1px solid var(--line); }
+  .list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 300;
+    word-break: keep-all;
+  }
+  .sec-inner .btn { margin-top: 2.5rem; }
+  .center { text-align: center; }
+
+  /* ---------- Job cards ---------- */
+  .jobs { background: #ffffff; }
+  .job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3vw;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .job {
+    border-top: 1px solid var(--ink);
+    padding: 2rem 0 0.5rem;
+  }
+  .job-no {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .job h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    margin: 0.4rem 0 1rem;
+  }
+  .job dl { display: grid; grid-template-columns: 5em 1fr; row-gap: 0.4rem; font-size: 0.88rem; font-weight: 300; }
+  .job dt { color: var(--ink-soft); }
+  .job dd { word-break: keep-all; }
+  .job .btn { margin: 1.5rem 0 1rem; padding: 0.8rem 1.8rem; font-size: 0.82rem; }
+
+  /* ---------- Duties ---------- */
+  .duty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .duty {
+    border-top: 1px solid var(--line);
+    padding-top: 1.8rem;
+  }
+  .duty h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .duty p { font-size: 0.88rem; font-weight: 300; color: var(--ink-soft); line-height: 2.1; word-break: keep-all; }
+  .duty p + p { margin-top: 0.8rem; }
+
+  /* ---------- Benefits ---------- */
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .benefit {
+    padding: 2.2rem 1.5rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    text-align: center;
+  }
+  .benefit strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+  }
+  .benefit span { font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); word-break: keep-all; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--paper); }
+  .contact-box {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .tel {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: 0.12em;
+    margin: 1.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+  }
+  .contact-note { font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); }
+  .contact .sec-title { text-align: center; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 4rem 6vw 3rem;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+  }
+  footer .foot-name { font-size: 1rem; color: var(--ink); margin-bottom: 0.6rem; letter-spacing: 0.25em; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .fv {
+      grid-template-columns: 1fr;
+      padding: 14vh 6vw 8vh;
+      background-position: 60% center;
+    }
+    .fv::before { background: linear-gradient(180deg, rgba(245,248,248,0.7) 0%, rgba(245,248,248,0.45) 100%); }
+    .fv-copy {
+      grid-column: 1;
+      height: auto;
+      min-height: 52vh;
+      padding-left: 0;
+      font-size: clamp(2rem, 9vw, 2.8rem);
+      line-height: 2;
+      letter-spacing: 0.18em;
+    }
+    .fv-line { white-space: normal; }
+    .fv-intro .fv-line { white-space: normal; }
+    .fv-side { grid-column: 1; justify-self: stretch; margin-top: 4vh; width: 100%; }
+    .fv-side .btn { margin-left: 0; }
+    .fv-intro { text-align: left; }
+    .fv-brand { top: 6vh; left: 4vw; }
+    .sec-inner, .sec-inner.reverse { grid-template-columns: 1fr; gap: 3rem; }
+    .sec-inner.reverse .sec-img { order: 0; }
+    .sec-img img { aspect-ratio: 4 / 3; }
+    .job-grid, .duty-grid, .benefit-grid { grid-template-columns: 1fr; }
+    section { padding: 10vh 6vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<div class="fv">
+  <div class="fv-brand">
+    <span>大正8年創業</span>
+    <span>カクサダクリーニング 求人</span>
+  </div>
+  <h1 class="fv-copy"><span class="fv-line">一緒に、</span><span class="fv-line">働きませんか。</span></h1>
+  <div class="fv-side">
+    <p class="fv-intro">
+      <span class="fv-line">手に職を付けたい方、地域に根ざした仕事をしたい方へ。</span>
+      <span class="fv-line">大正8年創業の老舗で、あなたの経験を活かせます。</span>
+    </p>
+    <a class="btn" href="#jobs">募集職種を見る</a>
+  </div>
+</div>
+
+<!-- 働く環境（画像：左） -->
+<section>
+  <div class="sec-inner">
+    <div class="sec-img reveal"><img src="images/02.jpg" alt="店内の仕上げ作業のイメージ"></div>
+    <div class="reveal">
+      <p class="label">WORK STYLE</p>
+      <h2 class="sec-title">未経験でも安心して<br>働ける環境です。</h2>
+      <p class="sec-text">
+        新入社員には先輩がマンツーマンで業務を解説します。受付スタッフはレジ操作から、工場スタッフはシミ抜きやアイロン技術まで、段階的に学べます。
+      </p>
+      <p class="sec-text">
+        事前の職場見学や体験入店も可能です。
+      </p>
+      <ul class="list">
+        <li>増員募集中。日曜定休で、プライベートの予定も立てやすい働き方です。</li>
+        <li>フルタイム、扶養控除内など、勤務はお気軽にご相談ください。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 募集職種（一覧） -->
+<section class="jobs" id="jobs">
+  <div class="reveal center">
+    <p class="label">OPENINGS</p>
+    <h2 class="sec-title">現在募集中の求人</h2>
+  </div>
+  <div class="job-grid">
+    <article class="job reveal">
+      <p class="job-no">01</p>
+      <h3>配送スタッフ</h3>
+      <dl>
+        <dt>勤務地</dt><dd>札幌・苫小牧市内店舗間</dd>
+        <dt>時給</dt><dd>1,150円〜</dd>
+        <dt>時間</dt><dd>7:00〜16:00（実働8時間）</dd>
+        <dt>特徴</dt><dd>週3日位・1日おきの勤務で月11万円以上可能。残業代は別途支給。</dd>
+      </dl>
+      <a class="btn btn-light" href="https://preflight.haj-zone.com/stages/e6xvLPbMKo/jobs/1064729" target="_blank" rel="noopener">詳細を見る</a>
+    </article>
+    <article class="job reveal">
+      <p class="job-no">02</p>
+      <h3>工場内作業スタッフ</h3>
+      <dl>
+        <dt>業務内容</dt><dd>クリーニング工場内作業</dd>
+        <dt>時給</dt><dd>1,131円</dd>
+        <dt>時間</dt><dd>9:00〜17:00の間で実働4〜7時間</dd>
+        <dt>特徴</dt><dd>週3日〜、1日4時間からOK。得意・不得意も考慮します。</dd>
+      </dl>
+      <a class="btn btn-light" href="https://preflight.haj-zone.com/stages/e6xvLPbMKo/jobs/1064730" target="_blank" rel="noopener">詳細を見る</a>
+    </article>
+    <article class="job reveal">
+      <p class="job-no">03</p>
+      <h3>店舗受付スタッフ</h3>
+      <dl>
+        <dt>勤務地</dt><dd>スーパーアークス光洋店</dd>
+        <dt>時給</dt><dd>1,131円</dd>
+        <dt>時間</dt><dd>10:00〜18:00の間で実働4時間</dd>
+        <dt>特徴</dt><dd>短時間勤務で扶養内OK。シフト希望も相談できます。レジはタッチパネルで操作簡単。</dd>
+      </dl>
+      <a class="btn btn-light" href="https://preflight.haj-zone.com/stages/e6xvLPbMKo/jobs/1064731" target="_blank" rel="noopener">詳細を見る</a>
+    </article>
+    <article class="job reveal">
+      <p class="job-no">04</p>
+      <h3>店舗受付スタッフ</h3>
+      <dl>
+        <dt>勤務地</dt><dd>マックスバリュ支笏湖通り店</dd>
+        <dt>時給</dt><dd>1,131円</dd>
+        <dt>時間</dt><dd>10:00〜18:00の間で実働4時間</dd>
+        <dt>特徴</dt><dd>短時間勤務で扶養内OK。シフト希望も相談できます。レジはタッチパネルで操作簡単。</dd>
+      </dl>
+      <a class="btn btn-light" href="https://preflight.haj-zone.com/stages/e6xvLPbMKo/jobs/1064732" target="_blank" rel="noopener">詳細を見る</a>
+    </article>
+  </div>
+</section>
+
+<!-- 仕事内容 -->
+<section>
+  <div class="reveal center">
+    <p class="label">DUTIES</p>
+    <h2 class="sec-title">募集職種・仕事内容</h2>
+  </div>
+  <div class="duty-grid">
+    <div class="duty reveal">
+      <h3>店舗受付スタッフ</h3>
+      <p>お客様からのクリーニング品の受け取り・お渡し、仕上がり日や料金のご案内、簡単な伝票作成や会計処理を行います。</p>
+      <p>接客が中心です。衣類の知識を学びながら、お客様に合うコースをご提案します。</p>
+    </div>
+    <div class="duty reveal">
+      <h3>クリーニング工場スタッフ</h3>
+      <p>衣類の受け入れ・検品、洗浄機への投入、乾燥作業補助、アイロンがけ、プレス、たたみ作業、バーコード管理・仕分け作業を行います。</p>
+      <p>未経験の方も、先輩スタッフが一から指導します。</p>
+    </div>
+    <div class="duty reveal">
+      <h3>配送・集配ドライバー</h3>
+      <p>個人宅や法人（ホテル・飲食店など）へのクリーニング品の集配、集荷伝票の確認、システムへのデータ入力を行います。</p>
+      <p>決まったエリア内のルート配送で、長距離運転はありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 働くメリット（画像：右） -->
+<section>
+  <div class="sec-inner reverse">
+    <div class="sec-img reveal"><img src="images/03.jpg" alt="ワイシャツの仕上がりのイメージ"></div>
+    <div class="reveal">
+      <p class="label">REWARD</p>
+      <h2 class="sec-title">衣類を通じて、<br>人々の生活を支える仕事です。</h2>
+      <p class="sec-text">
+        普段の衣類がプロの技術で蘇る感動と達成感があります。常連のお客様や法人取引先からの信頼も、仕事のやりがいにつながります。
+      </p>
+      <p class="sec-text">
+        接客、技術、機械操作など、幅広いスキルを一箇所で身につけられます。将来は店舗マネージャーやエリア統括など、キャリアパスもあります。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 待遇 -->
+<section>
+  <div class="reveal center">
+    <p class="label">BENEFITS</p>
+    <h2 class="sec-title">待遇・制度</h2>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit reveal"><strong>社会保険完備</strong><span>勤務条件による</span></div>
+    <div class="benefit reveal"><strong>車通勤可</strong><span>交通費規定支給</span></div>
+    <div class="benefit reveal"><strong>有給休暇</strong><span>従業員割引制度あり</span></div>
+    <div class="benefit reveal"><strong>定期評価・昇給</strong><span>技術・接客スキルに応じて実施</span></div>
+    <div class="benefit reveal"><strong>資格取得サポート</strong><span>クリーニング師資格の受験料補助、勉強会</span></div>
+    <div class="benefit reveal"><strong>職場見学OK</strong><span>事前の見学・体験入店が可能</span></div>
+  </div>
+</section>
+
+<!-- 応募 -->
+<section class="contact" id="apply">
+  <div class="contact-box reveal">
+    <p class="label">APPLY</p>
+    <h2 class="sec-title">ご応募・お問い合わせ</h2>
+    <p class="sec-text">
+      ご興味をお持ちの方は、お電話でお気軽にお問い合わせください。
+    </p>
+    <a class="tel" href="tel:0144-51-2100">0144-51-2100</a>
+    <br>
+    <a class="btn" href="https://kakusada.com/jobs.html" target="_blank" rel="noopener">公式の求人ページを見る</a>
+    <p class="contact-note" style="margin-top:2rem">※ 各職種の応募は、「詳細を見る」からご確認いただけます。</p>
+  </div>
+</section>
+
+<footer>
+  <p class="foot-name">カクサダクリーニング</p>
+  <p>本社：北海道苫小牧市新明町3丁目3-6</p>
+  <p>© カクサダクリーニング株式会社. All Rights Reserved.</p>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
